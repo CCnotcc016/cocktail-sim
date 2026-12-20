@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>霓虹调酒师 · 调酒模拟器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo">🍸</span>
+        <div class="brand-text">
+          <h1>霓虹调酒师</h1>
+          <p>Neon Bartender · 调酒模拟器</p>
+        </div>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat" title="累计小费金币">
+          <span class="stat-ico">💰</span>
+          <div class="stat-body"><b id="stat-coins">0</b><small>金币</small></div>
+        </div>
+        <div class="stat" title="连续成功出杯">
+          <span class="stat-ico">🔥</span>
+          <div class="stat-body"><b id="stat-combo">0</b><small>连击</small></div>
+        </div>
+        <div class="stat" title="累计服务顾客数">
+          <span class="stat-ico">🧾</span>
+          <div class="stat-body"><b id="stat-served">0</b><small>已服务</small></div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="mode-switch" id="mode-switch" role="tablist">
+          <button type="button" data-mode="order" class="active">🍹 订单挑战</button>
+          <button type="button" data-mode="sandbox">🎨 自由创作</button>
+        </div>
+        <button type="button" id="btn-recipes" class="ghost-btn">📖 配方手册</button>
+        <button type="button" id="btn-reset" class="ghost-btn danger">♻️ 重置</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- 左侧：订单卡 / 自由创作风味面板 -->
+      <aside class="panel left-panel" id="left-panel"></aside>
+
+      <!-- 中间：酒杯舞台 + 调酒控制 -->
+      <section class="stage">
+        <div class="glass-picker" id="glass-picker"></div>
+        <div class="canvas-wrap">
+          <canvas id="bar-canvas" aria-label="调酒杯实时画面"></canvas>
+          <div class="stage-hud">
+            <span class="hud-chip" id="hud-volume">0 / 300 ml</span>
+            <span class="hud-chip" id="hud-abv">ABV 0%</span>
+            <span class="hud-chip" id="hud-status">等待调制</span>
+          </div>
+        </div>
+        <div class="stage-controls">
+          <div class="control-row">
+            <span class="control-label">技法</span>
+            <div class="chip-row" id="method-row"></div>
+          </div>
+          <div class="control-row">
+            <span class="control-label">冰块</span>
+            <div class="chip-row">
+              <button type="button" id="btn-ice" class="chip">🧊 加冰</button>
+            </div>
+            <span class="control-label garnish-label">装饰</span>
+            <div class="chip-row" id="garnish-row"></div>
+          </div>
+          <div class="control-row serve-row">
+            <button type="button" id="btn-clear" class="ghost-btn">🧹 清空酒杯</button>
+            <button type="button" id="btn-serve" class="serve-btn">🍸 出杯</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：酒柜 -->
+      <aside class="panel right-panel">
+        <div class="panel-head">
+          <h2>🍾 酒柜</h2>
+          <span class="muted" id="ingredient-count"></span>
+        </div>
+        <div class="category-tabs" id="category-tabs"></div>
+        <div class="ingredient-grid" id="ingredient-grid"></div>
+
+        <div class="pour-box">
+          <div class="pour-head">
+            <span class="control-label">倒入</span>
+            <span class="pour-selected" id="pour-selected">未选择原料</span>
+          </div>
+          <div class="quick-row" id="quick-pour-row">
+            <button type="button" class="quick-btn" data-ml="15">+15</button>
+            <button type="button" class="quick-btn" data-ml="30">+30</button>
+            <button type="button" class="quick-btn" data-ml="45">+45</button>
+            <button type="button" class="quick-btn" data-ml="60">+60</button>
+            <button type="button" id="btn-hold-pour" class="hold-btn">🍶 按住倒酒</button>
+          </div>
+        </div>
+
+        <div class="tray-head">
+          <span class="control-label">当前调酒</span>
+          <span class="muted" id="tray-total">共 0 ml</span>
+        </div>
+        <div class="tray" id="tray"></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      🔞 未成年人请勿饮酒 · 本模拟器仅供娱乐，所有配方与饮用场景均为虚拟演示
+    </footer>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/mix.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
